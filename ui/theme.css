@@ -1,0 +1,181 @@
+:root {
+  color-scheme: light;
+  --list-ink: #23382d;
+  --list-muted: #4e6154;
+  --list-green: #21543f;
+  --list-deep: #103b2b;
+  --list-paper: #fff;
+  --list-canvas: #f6f7f6;
+  --list-pale: #e9efeb;
+  --list-divider: #d6ddd7;
+  --list-border: #667967;
+  --list-danger: #9c3829;
+  --list-radius: 5px;
+}
+
+.list-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border: 1px solid var(--list-deep);
+  border-radius: var(--list-radius);
+  background: var(--list-green);
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.list-button.primary:hover:not(:disabled) {
+  background: var(--list-deep);
+}
+
+.list-button.secondary {
+  background: var(--list-paper);
+  color: var(--list-ink);
+}
+
+.list-button.secondary:hover:not(:disabled),
+.list-button.quiet:hover:not(:disabled) {
+  background: var(--list-pale);
+}
+
+.list-button.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--list-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.list-button.small {
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: 0.875rem;
+}
+
+.list-button:disabled {
+  opacity: 0.47;
+  cursor: not-allowed;
+}
+
+.list-button:focus-visible,
+.list-field input:focus-visible {
+  outline: 2px solid var(--list-green);
+  outline-offset: 3px;
+}
+
+.list-field {
+  display: grid;
+  gap: 6px;
+}
+
+.list-field label {
+  color: var(--list-ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.list-field input {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--list-border);
+  border-radius: var(--list-radius);
+  background: var(--list-paper);
+  color: var(--list-ink);
+  font: inherit;
+}
+
+.list-field input:disabled {
+  background: var(--list-pale);
+  color: var(--list-muted);
+}
+
+.list-field input[aria-invalid='true'] {
+  border-color: var(--list-danger);
+}
+
+.list-field small {
+  color: var(--list-danger);
+  font-size: 0.85rem;
+}
+
+.list-dialog {
+  box-sizing: border-box;
+  width: min(430px, calc(100% - 36px));
+  padding: 22px;
+  border: 1px solid var(--list-ink);
+  border-radius: var(--list-radius);
+  background: var(--list-paper);
+  color: var(--list-ink);
+}
+
+.list-dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.list-dialog header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.list-dialog h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.list-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.list-pagination span {
+  min-width: 62px;
+  color: var(--list-muted);
+  text-align: center;
+}
+
+.list-pagination strong {
+  display: inline-grid;
+  min-width: 26px;
+  min-height: 26px;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--list-pale);
+  color: var(--list-ink);
+}
+
+.list-map {
+  position: relative;
+  height: clamp(320px, 62vh, 600px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--list-border);
+  border-radius: var(--list-radius);
+  background: var(--list-pale);
+}
+
+.list-map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.list-map-message {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 18px;
+  background: var(--list-pale);
+  color: var(--list-ink);
+  text-align: center;
+}
